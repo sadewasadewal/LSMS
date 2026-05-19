@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+
+{% block title %}{{ student.full_name or 'Student' }} - Marks{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>{{ student.full_name or 'Student' }} - Academic Records</h2>
+            <div>
+                <a href="{{ url_for('add_student_marks', student_id=student.id) }}" class="btn btn-primary me-2">
+                    Add Marks
+                </a>
+                <a href="{{ url_for('view_student', student_id=student.id) }}" class="btn btn-secondary">
+                    Back to Student
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Year and Term Filters -->
+<div class="row mb-4">
+    <div class="col-md-6">
+        <form method="GET" class="d-flex">
+            <select name="year" class="form-select me-2" onchange="this.form.submit()">
+                <option value="">All Years</option>
+                {% for year in available_years %}
+                <option value="{{ year }}" {% if selected_year==year|string %}selected{% endif %}>
+                    {{ year }}
+                </option>
+                {% endfor %}
+            </select>
+            <select name="term" class="form-select me-2" onchange="this.form.submit()">
+                <option value="">All Terms</option>
+                {% for term in available_terms %}
+                <option value="{{ term }}" {% if selected_term==term %}selected{% endif %}>
+                    {{ term }}
+                </option>
+                {% endfor %}
+            </select>
+            {% if selected_year or selected_term %}
+            <a href="{{ url_for('student_marks', student_id=student.id) }}" class="btn btn-outline-secondary">
+                Clear Filters
+            </a>
+            {% endif %}
+        </form>
+    </div>
+</div>
+
+{% if selected_year or selected_term %}
+<div class="alert alert-info">
+    <strong>Filtered by:</strong>
+    {% if selected_year %}Year: {{ selected_year }}{% endif %}
+    {% if selected_year and selected_term %}, {% endif %}
+    {% if selected_term %}Term: {{ selected_term }}{% endif %}
+</div>
+{% endif %}
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0 text-white">Subject-wise Marks</h5>
+            </div>
+            <div class="card-body">
+                {% if marks_by_subject %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Year</th>
+                                <th>Term</th>
+                                <th>Marks</th>
+                                <th>Grade</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for subject_id, years in marks_by_subject.items() %}
+                            {% for year, marks_list in years.items() %}
+                            {% for mark in marks_list %}
+                            <tr>
+                                <td>
+                                    <span class="badge bg-info">{{ mark.subject.name }}</span>
+                                </td>
+                                <td>{{ mark.year }}</td>
+                                <td>{{ mark.term }}</td>
+                                <td>{{ mark.marks }}</td>
+                                <td>
+                                    {% if mark.grade == 'A+' %}
+                                    <span class="badge bg-success">{{ mark.grade }}</span>
+                                    {% elif mark.grade in ['A', 'B+'] %}
+                                    <span class="badge bg-primary">{{ mark.grade }}</span>
+                                    {% elif mark.grade in ['B', 'C+'] %}
+                                    <span class="badge bg-warning">{{ mark.grade }}</span>
+                                    {% else %}
+                                    <span class="badge bg-danger">{{ mark.grade }}</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <div class="btn-group" role="group">
+                                        <a href="{{ url_for('edit_student_marks', student_id=student.id, marks_id=mark.id) }}"
+                                            class="btn btn-sm btn-outline-warning" title="Edit">
+                                            Edit
+                                        </a>
+                                        <button type="button" class="btn btn-sm btn-outline-danger delete-marks-btn"
+                                            data-marks-id="{{ mark.id }}" data-subject-name="{{ mark.subject.name }}"
+                                            title="Delete">
+                                            Delete
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                            {% endfor %}
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-5">
+                    <h4 class="text-muted">No marks found for this student.</h4>
+                    <p class="text-muted">Add marks to get started.</p>
+                    <a href="{{ url_for('add_student_marks', student_id=student.id) }}" class="btn btn-primary">
+                        Add First Marks
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Confirm Delete</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete marks for <strong id="subjectName"></strong>?</p>
+                <p class="text-muted">This action cannot be undone.</p>
+
+                <!-- Passcode Section -->
+                <div class="alert alert-warning mt-3">
+                    <h6 class="alert-heading">
+                        Security Required
+                    </h6>
+                    <p class="mb-2">To delete student marks, you need to enter the passcode.</p>
+                    <div class="mb-3">
+                        <label for="deletePasscode" class="form-label">Passcode *</label>
+                        <input type="password" class="form-control" id="deletePasscode" name="passcode" required
+                            placeholder="Enter passcode to delete marks">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <form id="deleteForm" method="POST" style="display: inline;">
+                    <input type="hidden" id="hiddenPasscode" name="passcode" value="">
+                    <button type="submit" class="btn btn-danger">Delete Marks</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Add event listeners to all delete buttons
+    document.addEventListener('DOMContentLoaded', function () {
+        const deleteButtons = document.querySelectorAll('.delete-marks-btn');
+        deleteButtons.forEach(button => {
+            button.addEventListener('click', function () {
+                const marksId = this.getAttribute('data-marks-id');
+                const subjectName = this.getAttribute('data-subject-name');
+                deleteMarks(marksId, subjectName);
+            });
+        });
+    });
+
+    function deleteMarks(marksId, subjectName) {
+        document.getElementById('subjectName').textContent = subjectName;
+        document.getElementById('deleteForm').action = '/student_marks/' + marksId + '/delete';
+
+        // Clear the passcode field when opening the modal
+        document.getElementById('deletePasscode').value = '';
+        document.getElementById('hiddenPasscode').value = '';
+
+        new bootstrap.Modal(document.getElementById('deleteModal')).show();
+    }
+
+    // Handle form submission with passcode
+    document.getElementById('deleteForm').addEventListener('submit', function (e) {
+        const passcode = document.getElementById('deletePasscode').value;
+        if (!passcode.trim()) {
+            e.preventDefault();
+            alert('Please enter the passcode to delete marks.');
+            return;
+        }
+
+        // Set the hidden passcode field
+        document.getElementById('hiddenPasscode').value = passcode;
+    });
+</script>
+{% endblock %}

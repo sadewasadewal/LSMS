@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}Add Event - School Management System{% endblock %}
+
+{% block content %}
+<style>
+    .card.shadow {
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+        transition: box-shadow 0.3s ease;
+    }
+
+    .card.shadow:hover {
+        box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.2) !important;
+    }
+
+    .btn.shadow {
+        box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.2) !important;
+    }
+
+    .btn.shadow:hover {
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.3) !important;
+    }
+</style>
+
+<div class="container-fluid">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center bg-dark p-3 rounded">
+                <div>
+                    <h2 class="mb-0 text-white"><i class="fas fa-plus"></i> Add New Event</h2>
+                    <p class="text-muted mb-0">Create a new school event or activity</p>
+                </div>
+                <div class="btn-group">
+                    <a href="{{ url_for('events') }}" class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-left"></i> Back to Events
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Event Form -->
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="card border-dark shadow">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0 text-white"><i class="fas fa-calendar-plus"></i> Event Details</h5>
+                </div>
+                <div class="card-body">
+                    <form method="POST">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="title" class="form-label">Event Title <span
+                                        class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="title" name="title" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="event_type" class="form-label">Event Type <span
+                                        class="text-danger">*</span></label>
+                                <select class="form-select" id="event_type" name="event_type" required>
+                                    <option value="">Select Event Type</option>
+                                    <option value="Meeting">Meeting</option>
+                                    <option value="Exam">Exam</option>
+                                    <option value="Sports">Sports</option>
+                                    <option value="Holiday">Holiday</option>
+                                    <option value="Cultural">Cultural</option>
+                                    <option value="Academic">Academic</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="event_date" class="form-label">Date & Time <span
+                                        class="text-danger">*</span></label>
+                                <input type="datetime-local" class="form-control" id="event_date" name="event_date"
+                                    required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="location" class="form-label">Location</label>
+                                <input type="text" class="form-control" id="location" name="location"
+                                    placeholder="e.g., Main Hall, Sports Ground">
+                            </div>
+
+                            <div class="col-12">
+                                <label for="description" class="form-label">Description</label>
+                                <textarea class="form-control" id="description" name="description" rows="4"
+                                    placeholder="Enter event description, agenda, or additional details..."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <div class="d-flex justify-content-end gap-2">
+                                    <a href="{{ url_for('events') }}" class="btn btn-outline-secondary">
+                                        <i class="fas fa-times me-1"></i> Cancel
+                                    </a>
+                                    <button type="submit" class="btn btn-success shadow">
+                                        <i class="fas fa-save me-1"></i> Create Event
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Set default datetime to current time
+    document.addEventListener('DOMContentLoaded', function () {
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const day = String(now.getDate()).padStart(2, '0');
+        const hours = String(now.getHours()).padStart(2, '0');
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+
+        const datetimeString = `${year}-${month}-${day}T${hours}:${minutes}`;
+        document.getElementById('event_date').value = datetimeString;
+    });
+</script>
+{% endblock %}

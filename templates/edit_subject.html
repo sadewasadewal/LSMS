@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Subject - School Management System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Edit Subject</h2>
+            <a href="{{ url_for('subjects') }}" class="btn btn-secondary">
+                Back to Subjects
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Subject Information</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Subject Name *</label>
+                        <input type="text" class="form-control" id="name" name="name" value="{{ subject.name }}"
+                            required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="code" class="form-label">Subject Code *</label>
+                        <input type="text" class="form-control" id="code" name="code" value="{{ subject.code }}"
+                            required placeholder="e.g., MATH, ENG, SCI">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea class="form-control" id="description" name="description" rows="3"
+                            placeholder="Brief description of the subject">{{ subject.description or '' }}</textarea>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{{ url_for('subjects') }}" class="btn btn-secondary me-md-2">Cancel</a>
+                        <button type="submit" class="btn btn-primary">Update Subject</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

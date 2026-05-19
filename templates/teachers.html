@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+
+{% block title %}Teachers{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="text-dark"><i class="fas fa-chalkboard-teacher"></i> Teachers</h2>
+                    <p class="text-muted mb-0">Manage teacher information and assignments</p>
+                </div>
+                <div class="btn-group">
+                    <a href="{{ url_for('add_teacher') }}" class="btn btn-success btn-lg shadow">
+                        <i class="fas fa-plus me-2"></i> Add Teacher
+                    </a>
+                    <a href="{{ url_for('assign_teacher_subject') }}" class="btn btn-info btn-lg shadow">
+                        <i class="fas fa-link me-2"></i> Assign Subject
+                    </a>
+                </div>
+            </div>
+
+            <!-- Teachers Table -->
+            <div class="card border-dark shadow">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0 text-white">
+                        <i class="fas fa-users"></i> Teacher Directory
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if teachers %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th class="text-black">Teacher ID</th>
+                                    <th class="text-black">Name</th>
+                                    <th class="text-black">Specialization</th>
+                                    <th class="text-black">Experience</th>
+                                    <th class="text-black">Phone</th>
+                                    <th class="text-black">Email</th>
+                                    <th class="text-black">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for teacher in teachers %}
+                                <tr>
+                                    <td class="fw-bold">{{ teacher.teacher_id }}</td>
+                                    <td class="fw-bold">{{ teacher.first_name }} {{ teacher.last_name }}</td>
+                                    <td>{{ teacher.specialization or 'Not specified' }}</td>
+                                    <td>
+                                        {% if teacher.experience_years %}
+                                        {{ teacher.experience_years }} years
+                                        {% else %}
+                                        Not specified
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ teacher.phone or 'Not provided' }}</td>
+                                    <td>{{ teacher.email or 'Not provided' }}</td>
+                                    <td>
+                                        <div class="btn-group" role="group">
+                                            <a href="{{ url_for('view_teacher', teacher_id=teacher.id) }}"
+                                                class="btn btn-outline-info btn-sm">
+                                                <i class="fas fa-eye"></i> View
+                                            </a>
+                                            <a href="{{ url_for('edit_teacher', teacher_id=teacher.id) }}"
+                                                class="btn btn-outline-warning btn-sm">
+                                                <i class="fas fa-edit"></i> Edit
+                                            </a>
+                                            <form method="POST"
+                                                action="{{ url_for('delete_teacher', teacher_id=teacher.id) }}"
+                                                style="display: inline;"
+                                                onsubmit="return confirm('Are you sure you want to delete this teacher?')">
+                                                <button type="submit" class="btn btn-outline-danger btn-sm">
+                                                    <i class="fas fa-trash"></i> Delete
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-chalkboard-teacher fa-3x text-muted mb-3"></i>
+                        <h5 class="text-muted">No teachers found</h5>
+                        <p class="text-muted">Start by adding your first teacher to the system.</p>
+                        <a href="{{ url_for('add_teacher') }}" class="btn btn-success">
+                            <i class="fas fa-plus me-2"></i> Add First Teacher
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Statistics -->
+            {% if teachers %}
+            <div class="row mt-4">
+                <div class="col-md-3">
+                    <div class="card border-dark shadow text-center">
+                        <div class="card-body">
+                            <i class="fas fa-users fa-2x text-primary mb-2"></i>
+                            <h4 class="card-title">{{ teachers|length }}</h4>
+                            <p class="card-text text-muted">Total Teachers</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-dark shadow text-center">
+                        <div class="card-body">
+                            <i class="fas fa-graduation-cap fa-2x text-success mb-2"></i>
+                            <h4 class="card-title">
+                                {{ teachers|selectattr('specialization')|list|length }}
+                            </h4>
+                            <p class="card-text text-muted">With Specialization</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-dark shadow text-center">
+                        <div class="card-body">
+                            <i class="fas fa-clock fa-2x text-warning mb-2"></i>
+                            <h4 class="card-title">
+                                {% set experienced_teachers = teachers|selectattr('experience_years')|list %}
+                                {{ experienced_teachers|length }}
+                            </h4>
+                            <p class="card-text text-muted">With Experience</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-dark shadow text-center">
+                        <div class="card-body">
+                            <i class="fas fa-envelope fa-2x text-info mb-2"></i>
+                            <h4 class="card-title">
+                                {{ teachers|selectattr('email')|list|length }}
+                            </h4>
+                            <p class="card-text text-muted">With Email</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+    .card.shadow {
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: box-shadow 0.3s ease;
+    }
+
+    .card.shadow:hover {
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn.shadow {
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        transition: box-shadow 0.3s ease;
+    }
+
+    .btn.shadow:hover {
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+</style>
+{% endblock %}

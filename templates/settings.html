@@ -1,0 +1,407 @@
+{% extends "base.html" %}
+
+{% block title %}Settings{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>Settings</h2>
+                <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+
+            <!-- Settings Forms -->
+            <div class="row">
+                <!-- Admin Username -->
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">
+                                Admin Username
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <p class="text-muted mb-3">Change your admin username for system access.</p>
+
+                            <form method="POST" action="{{ url_for('change_admin_username') }}">
+                                <div class="mb-3">
+                                    <label for="current_admin_username" class="form-label">Current Username</label>
+                                    <input type="text" class="form-control" id="current_admin_username"
+                                        name="current_admin_username" value="{{ session.admin_username }}" readonly>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="new_admin_username" class="form-label">New Username</label>
+                                    <input type="text" class="form-control" id="new_admin_username"
+                                        name="new_admin_username" required minlength="3">
+                                    <div class="form-text">Username must be at least 3 characters long.</div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="confirm_admin_username" class="form-label">Confirm New Username</label>
+                                    <input type="text" class="form-control" id="confirm_admin_username"
+                                        name="confirm_admin_username" required minlength="3">
+                                </div>
+
+                                <button type="submit" class="btn btn-info">
+                                    Change Username
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin Login Password -->
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">
+                                Admin Login Password
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <p class="text-muted mb-3">Change your admin login password to secure access to the system.
+                            </p>
+
+                            <form method="POST" action="{{ url_for('change_admin_password') }}">
+                                <div class="mb-3">
+                                    <label for="current_admin_password" class="form-label">Current Password</label>
+                                    <input type="password" class="form-control" id="current_admin_password"
+                                        name="current_admin_password" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="new_admin_password" class="form-label">New Password</label>
+                                    <div class="input-group">
+                                        <input type="password" class="form-control" id="new_admin_password"
+                                            name="new_admin_password" required minlength="6">
+                                        <button type="button" class="btn btn-outline-secondary"
+                                            onclick="togglePasswordVisibility('new_admin_password', 'toggle_new_admin')">
+                                            <span id="toggle_new_admin">Show</span>
+                                        </button>
+                                    </div>
+                                    <div class="form-text">Password must be at least 6 characters long.</div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="confirm_admin_password" class="form-label">Confirm New Password</label>
+                                    <div class="input-group">
+                                        <input type="password" class="form-control" id="confirm_admin_password"
+                                            name="confirm_admin_password" required minlength="6">
+                                        <button type="button" class="btn btn-outline-secondary"
+                                            onclick="togglePasswordVisibility('confirm_admin_password', 'toggle_confirm_admin')">
+                                            <span id="toggle_confirm_admin">Show</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary">
+                                    Change Admin Password
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Marks Editor Passcode -->
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">
+                                Marks Editor Passcode
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <p class="text-muted mb-3">Change the passcode required for editing student marks.</p>
+
+                            <form method="POST" action="{{ url_for('change_marks_passcode') }}">
+                                <div class="mb-3">
+                                    <label for="current_marks_passcode" class="form-label">Current Passcode</label>
+                                    <input type="password" class="form-control" id="current_marks_passcode"
+                                        name="current_marks_passcode" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="new_marks_passcode" class="form-label">New Passcode</label>
+                                    <div class="input-group">
+                                        <input type="password" class="form-control" id="new_marks_passcode"
+                                            name="new_marks_passcode" required minlength="4">
+                                        <button type="button" class="btn btn-outline-secondary"
+                                            onclick="togglePasswordVisibility('new_marks_passcode', 'toggle_new_marks')">
+                                            <span id="toggle_new_marks">Show</span>
+                                        </button>
+                                    </div>
+                                    <div class="form-text">Passcode must be at least 4 characters long.</div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="confirm_marks_passcode" class="form-label">Confirm New Passcode</label>
+                                    <div class="input-group">
+                                        <input type="password" class="form-control" id="confirm_marks_passcode"
+                                            name="confirm_marks_passcode" required minlength="4">
+                                        <button type="button" class="btn btn-outline-secondary"
+                                            onclick="togglePasswordVisibility('confirm_marks_passcode', 'toggle_confirm_marks')">
+                                            <span id="toggle_confirm_marks">Show</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-success">
+                                    Change Marks Passcode
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Delete All Data -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="card border-danger">
+                        <div class="card-header bg-danger text-white">
+                            <h5 class="mb-0">
+                                <i class="fas fa-exclamation-triangle"></i> Delete All Data
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="alert alert-warning" role="alert">
+                                <h6 class="alert-heading">
+                                    <i class="fas fa-exclamation-triangle"></i> Warning!
+                                </h6>
+                                <p class="mb-0">
+                                    This action will permanently delete <strong>ALL</strong> data from the system
+                                    including:
+                                </p>
+                                <ul class="mb-0 mt-2">
+                                    <li>All student records and information</li>
+                                    <li>All subject data and marks</li>
+                                    <li>All extra-curricular activities</li>
+                                    <li>All student progress records</li>
+                                    <li>All events and calendar data</li>
+                                </ul>
+                                <hr>
+                                <p class="mb-0">
+                                    <strong>This action cannot be undone!</strong> Please ensure you have backed up any
+                                    important data before proceeding.
+                                </p>
+                            </div>
+
+                            <form method="POST" action="{{ url_for('delete_all_data') }}"
+                                onsubmit="return confirmDeleteAllData()">
+                                <div class="mb-3">
+                                    <label for="admin_password" class="form-label">
+                                        <strong>Enter Admin Password to Confirm</strong>
+                                    </label>
+                                    <input type="password" class="form-control" id="admin_password"
+                                        name="admin_password" required
+                                        placeholder="Enter your admin password to confirm deletion">
+                                    <div class="form-text text-danger">
+                                        <i class="fas fa-lock"></i> Password required for security
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="confirm_deletion" required>
+                                        <label class="form-check-label text-danger" for="confirm_deletion">
+                                            <strong>I understand that this action will permanently delete ALL data and
+                                                cannot be undone</strong>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-danger btn-lg">
+                                    <i class="fas fa-trash-alt"></i> Delete All Data
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cloud Backup Section -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">
+                                <i class="fas fa-cloud"></i> Cloud Backup (Google Drive)
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            {% if not backup_status.available %}
+                            <div class="alert alert-danger">
+                                <h6><i class="fas fa-exclamation-circle"></i> Packages Not Installed</h6>
+                                <p>Google Drive backup requires additional packages. Install them by running:</p>
+                                <pre class="bg-light p-2 rounded"><code>pip install -r requirements.txt</code></pre>
+                                <p class="mb-0">Or install manually: <code>pip install google-auth google-auth-oauthlib google-api-python-client</code></p>
+                            </div>
+                            {% elif backup_status.configured %}
+                            <div class="alert alert-success">
+                                <i class="fas fa-check-circle"></i> Google Drive backup is configured.
+                                {% if backup_status.last_backup %}
+                                <br><small>Last backup: {{ backup_status.last_backup }}</small>
+                                {% endif %}
+                            </div>
+                            {% else %}
+                            <div class="alert alert-warning">
+                                <h6><i class="fas fa-exclamation-triangle"></i> Setup Required</h6>
+                                <p>To enable Google Drive backup, follow these steps:</p>
+                                <ol>
+                                    <li>Go to <a href="https://console.cloud.google.com/" target="_blank">Google Cloud Console</a></li>
+                                    <li>Create a new project or select an existing one</li>
+                                    <li>Enable Google Drive API</li>
+                                    <li>Create OAuth 2.0 credentials (Desktop application)</li>
+                                    <li>Download the credentials file and save it as <code>credentials.json</code> in the project root</li>
+                                    <li>Run the application - it will open a browser for authentication</li>
+                                </ol>
+                                <p class="mb-0"><strong>Note:</strong> Google Drive API has a free tier with generous limits. See <code>GOOGLE_DRIVE_SETUP.md</code> for detailed instructions.</p>
+                            </div>
+                            {% endif %}
+                            
+                            {% if backup_status.available and backup_status.configured %}
+                            <form method="POST" action="{{ url_for('cloud_backup') }}">
+                                <div class="mb-3">
+                                    <label for="backup_type" class="form-label">Backup Type</label>
+                                    <select class="form-select" id="backup_type" name="backup_type">
+                                        <option value="both" selected>Both Database and Student Data</option>
+                                        <option value="database">Database Only</option>
+                                        <option value="students">Student Data Only</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-cloud-upload-alt"></i> Backup to Google Drive
+                                </button>
+                            </form>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security Information -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">
+                                Security Information
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <h6>Admin Username</h6>
+                                    <ul class="list-unstyled">
+                                        <li>✓ Required for system access</li>
+                                        <li>✓ Minimum 3 characters</li>
+                                        <li>✓ Case sensitive</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-4">
+                                    <h6>Admin Login Password</h6>
+                                    <ul class="list-unstyled">
+                                        <li>✓ Required for system access</li>
+                                        <li>✓ Minimum 6 characters</li>
+                                        <li>✓ Case sensitive</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-4">
+                                    <h6>Marks Editor Passcode</h6>
+                                    <ul class="list-unstyled">
+                                        <li>✓ Required for editing marks</li>
+                                        <li>✓ Minimum 4 characters</li>
+                                        <li>✓ Case sensitive</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function togglePasswordVisibility(fieldId, toggleId) {
+        const passwordField = document.getElementById(fieldId);
+        const toggleButton = document.getElementById(toggleId);
+
+        if (passwordField.type === 'password') {
+            passwordField.type = 'text';
+            toggleButton.textContent = 'Hide';
+        } else {
+            passwordField.type = 'password';
+            toggleButton.textContent = 'Show';
+        }
+    }
+
+    // Username confirmation validation
+    document.getElementById('confirm_admin_username').addEventListener('input', function () {
+        const newUsername = document.getElementById('new_admin_username').value;
+        const confirmUsername = this.value;
+
+        if (newUsername !== confirmUsername) {
+            this.setCustomValidity('Usernames do not match');
+        } else {
+            this.setCustomValidity('');
+        }
+    });
+
+    // Password confirmation validation
+    document.getElementById('confirm_admin_password').addEventListener('input', function () {
+        const newPassword = document.getElementById('new_admin_password').value;
+        const confirmPassword = this.value;
+
+        if (newPassword !== confirmPassword) {
+            this.setCustomValidity('Passwords do not match');
+        } else {
+            this.setCustomValidity('');
+        }
+    });
+
+    document.getElementById('confirm_marks_passcode').addEventListener('input', function () {
+        const newPasscode = document.getElementById('new_marks_passcode').value;
+        const confirmPasscode = this.value;
+
+        if (newPasscode !== confirmPasscode) {
+            this.setCustomValidity('Passcodes do not match');
+        } else {
+            this.setCustomValidity('');
+        }
+    });
+
+    // Delete All Data confirmation
+    function confirmDeleteAllData() {
+        const password = document.getElementById('admin_password').value;
+        const checkbox = document.getElementById('confirm_deletion');
+
+        if (!password) {
+            alert('Please enter your admin password to confirm deletion.');
+            return false;
+        }
+
+        if (!checkbox.checked) {
+            alert('Please check the confirmation checkbox to proceed.');
+            return false;
+        }
+
+        return confirm(
+            '⚠️ FINAL WARNING ⚠️\n\n' +
+            'You are about to PERMANENTLY DELETE ALL DATA from the system!\n\n' +
+            'This includes:\n' +
+            '• All student records\n' +
+            '• All subject data and marks\n' +
+            '• All activities and progress\n' +
+            '• All events\n\n' +
+            'This action CANNOT be undone!\n\n' +
+            'Are you absolutely sure you want to continue?'
+        );
+    }
+</script>
+{% endblock %}

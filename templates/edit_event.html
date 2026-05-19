@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Event - School Management System{% endblock %}
+
+{% block content %}
+<style>
+    .card.shadow {
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+        transition: box-shadow 0.3s ease;
+    }
+
+    .card.shadow:hover {
+        box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.2) !important;
+    }
+
+    .btn.shadow {
+        box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.2) !important;
+    }
+
+    .btn.shadow:hover {
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.3) !important;
+    }
+</style>
+
+<div class="container-fluid">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center bg-dark p-3 rounded">
+                <div>
+                    <h2 class="mb-0 text-white"><i class="fas fa-edit"></i> Edit Event</h2>
+                    <p class="text-muted mb-0">Update event details</p>
+                </div>
+                <div class="btn-group">
+                    <a href="{{ url_for('events') }}" class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-left"></i> Back to Events
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Event Form -->
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="card border-dark shadow">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0 text-white"><i class="fas fa-calendar-edit"></i> Event Details</h5>
+                </div>
+                <div class="card-body">
+                    <form method="POST">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="title" class="form-label">Event Title <span
+                                        class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="title" name="title"
+                                    value="{{ event.title }}" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="event_type" class="form-label">Event Type <span
+                                        class="text-danger">*</span></label>
+                                <select class="form-select" id="event_type" name="event_type" required>
+                                    <option value="">Select Event Type</option>
+                                    <option value="Meeting" {% if event.event_type=='Meeting' %}selected{% endif %}>
+                                        Meeting</option>
+                                    <option value="Exam" {% if event.event_type=='Exam' %}selected{% endif %}>Exam
+                                    </option>
+                                    <option value="Sports" {% if event.event_type=='Sports' %}selected{% endif %}>Sports
+                                    </option>
+                                    <option value="Holiday" {% if event.event_type=='Holiday' %}selected{% endif %}>
+                                        Holiday</option>
+                                    <option value="Cultural" {% if event.event_type=='Cultural' %}selected{% endif %}>
+                                        Cultural</option>
+                                    <option value="Academic" {% if event.event_type=='Academic' %}selected{% endif %}>
+                                        Academic</option>
+                                    <option value="Other" {% if event.event_type=='Other' %}selected{% endif %}>Other
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="event_date" class="form-label">Date & Time <span
+                                        class="text-danger">*</span></label>
+                                <input type="datetime-local" class="form-control" id="event_date" name="event_date"
+                                    value="{{ event.event_date.strftime('%Y-%m-%dT%H:%M') }}" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="location" class="form-label">Location</label>
+                                <input type="text" class="form-control" id="location" name="location"
+                                    value="{{ event.location or '' }}" placeholder="e.g., Main Hall, Sports Ground">
+                            </div>
+
+                            <div class="col-12">
+                                <label for="description" class="form-label">Description</label>
+                                <textarea class="form-control" id="description" name="description" rows="4"
+                                    placeholder="Enter event description, agenda, or additional details...">{{ event.description or '' }}</textarea>
+                            </div>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <div class="d-flex justify-content-end gap-2">
+                                    <a href="{{ url_for('events') }}" class="btn btn-outline-secondary">
+                                        <i class="fas fa-times me-1"></i> Cancel
+                                    </a>
+                                    <button type="submit" class="btn btn-success shadow">
+                                        <i class="fas fa-save me-1"></i> Update Event
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

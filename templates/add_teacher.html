@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+
+{% block title %}Add Teacher{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="text-black"><i class="fas fa-user-plus"></i> Add New Teacher</h2>
+                    <p class="text-muted mb-0">Enter teacher information to add them to the system</p>
+                </div>
+                <a href="{{ url_for('teachers') }}" class="btn btn-outline-secondary btn-lg shadow">
+                    <i class="fas fa-arrow-left me-2"></i> Back to Teachers
+                </a>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="card border-dark shadow">
+                        <div class="card-header bg-dark text-white">
+                            <h5 class="mb-0 text-white">
+                                <i class="fas fa-user-edit"></i> Teacher Information
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <form method="POST">
+                                <div class="row">
+                                    <!-- Personal Information -->
+                                    <div class="col-md-6">
+                                        <h6 class="text-primary mb-3">
+                                            <i class="fas fa-user"></i> Personal Information
+                                        </h6>
+
+                                        <div class="mb-3">
+                                            <label for="first_name" class="form-label">First Name *</label>
+                                            <input type="text" class="form-control" id="first_name" name="first_name"
+                                                required>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="last_name" class="form-label">Last Name *</label>
+                                            <input type="text" class="form-control" id="last_name" name="last_name"
+                                                required>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="date_of_birth" class="form-label">Date of Birth *</label>
+                                            <input type="date" class="form-control" id="date_of_birth"
+                                                name="date_of_birth" required>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="phone" class="form-label">Phone Number</label>
+                                            <input type="tel" class="form-control" id="phone" name="phone"
+                                                placeholder="e.g., +1234567890">
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="email" class="form-label">Email Address</label>
+                                            <input type="email" class="form-control" id="email" name="email"
+                                                placeholder="teacher@school.com">
+                                        </div>
+                                    </div>
+
+                                    <!-- Professional Information -->
+                                    <div class="col-md-6">
+                                        <h6 class="text-primary mb-3">
+                                            <i class="fas fa-briefcase"></i> Professional Information
+                                        </h6>
+
+                                        <div class="mb-3">
+                                            <label for="qualification" class="form-label">Qualification</label>
+                                            <input type="text" class="form-control" id="qualification"
+                                                name="qualification" placeholder="e.g., B.Ed, M.Ed, PhD">
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="specialization" class="form-label">Subject
+                                                Specialization</label>
+                                            <input type="text" class="form-control" id="specialization"
+                                                name="specialization" placeholder="e.g., Mathematics, Science, English">
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="experience_years" class="form-label">Years of Experience</label>
+                                            <input type="number" class="form-control" id="experience_years"
+                                                name="experience_years" min="0" max="50" placeholder="0">
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="salary" class="form-label">Salary (Optional)</label>
+                                            <input type="number" class="form-control" id="salary" name="salary" min="0"
+                                                step="0.01" placeholder="0.00">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Contact Information -->
+                                <hr class="my-4">
+                                <h6 class="text-primary mb-3">
+                                    <i class="fas fa-map-marker-alt"></i> Contact Information
+                                </h6>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label for="address" class="form-label">Address</label>
+                                            <textarea class="form-control" id="address" name="address" rows="3"
+                                                placeholder="Enter full address"></textarea>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label for="emergency_contact" class="form-label">Emergency Contact
+                                                Name</label>
+                                            <input type="text" class="form-control" id="emergency_contact"
+                                                name="emergency_contact" placeholder="Emergency contact person">
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="emergency_phone" class="form-label">Emergency Contact
+                                                Phone</label>
+                                            <input type="tel" class="form-control" id="emergency_phone"
+                                                name="emergency_phone" placeholder="Emergency contact number">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Form Actions -->
+                                <div class="d-flex justify-content-end gap-2 mt-4">
+                                    <a href="{{ url_for('teachers') }}" class="btn btn-outline-secondary">
+                                        <i class="fas fa-times me-2"></i> Cancel
+                                    </a>
+                                    <button type="submit" class="btn btn-success">
+                                        <i class="fas fa-save me-2"></i> Add Teacher
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Help Information -->
+                <div class="col-lg-4">
+                    <div class="card border-dark shadow">
+                        <div class="card-header bg-dark text-white">
+                            <h5 class="mb-0 text-white">
+                                <i class="fas fa-info-circle"></i> Help & Guidelines
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="text-primary">Required Fields</h6>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success"></i> First Name</li>
+                                <li><i class="fas fa-check text-success"></i> Last Name</li>
+                                <li><i class="fas fa-check text-success"></i> Date of Birth</li>
+                            </ul>
+
+                            <h6 class="text-primary mt-3">Optional Fields</h6>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-info text-info"></i> Contact Information</li>
+                                <li><i class="fas fa-info text-info"></i> Professional Details</li>
+                                <li><i class="fas fa-info text-info"></i> Emergency Contacts</li>
+                            </ul>
+
+                            <h6 class="text-primary mt-3">Teacher ID</h6>
+                            <p class="text-muted small">
+                                A unique teacher ID will be automatically generated (e.g., T0001, T0002, etc.)
+                            </p>
+
+                            <h6 class="text-primary mt-3">Subject Assignment</h6>
+                            <p class="text-muted small">
+                                After adding the teacher, you can assign them to specific subjects and classes.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card.shadow {
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: box-shadow 0.3s ease;
+    }
+
+    .card.shadow:hover {
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn.shadow {
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        transition: box-shadow 0.3s ease;
+    }
+
+    .btn.shadow:hover {
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+</style>
+{% endblock %}

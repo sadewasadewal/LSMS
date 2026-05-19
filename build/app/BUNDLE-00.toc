@@ -1,0 +1,3 @@
+([('app',
+   '/Users/sandew/Desktop/School Management Sys/dist/app',
+   'EXECUTABLE')],)

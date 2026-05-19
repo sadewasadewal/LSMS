@@ -1,0 +1,285 @@
+{% extends "base.html" %}
+
+{% block title %}{{ student.full_name or 'Student' }} - School Management System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="text-dark mb-1">
+                    <i class="fas fa-user-graduate"></i> {{ student.full_name or 'Student' }}
+                </h2>
+                <p class="text-muted mb-0">{{ student.student_id }} • Grade {{ student.grade }} • Class {{
+                    student.class_name or 'N/A' }}</p>
+            </div>
+            <div class="btn-group">
+                <a href="{{ url_for('student_report', student_id=student.id) }}" class="btn btn-outline-dark btn-sm">
+                    <i class="fas fa-chart-bar me-1"></i> Report
+                </a>
+                <a href="{{ url_for('edit_student', student_id=student.id) }}" class="btn btn-outline-dark btn-sm">
+                    <i class="fas fa-edit me-1"></i> Edit
+                </a>
+                <a href="{{ url_for('students') }}" class="btn btn-secondary btn-sm">
+                    <i class="fas fa-arrow-left me-1"></i> Back
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card mb-4 border-dark">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0 text-white">
+                    <i class="fas fa-user"></i> Student Information
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <table class="table table-borderless">
+                            <tr>
+                                <td class="fw-bold">Student ID:</td>
+                                <td>
+                                    <span class="badge bg-primary fs-6">{{ student.student_id }}</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">Full Name:</td>
+                                <td>{{ student.full_name or 'N/A' }}</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">Email:</td>
+                                <td>
+                                    {% if student.email %}
+                                    <a href="mailto:{{ student.email }}" class="text-decoration-none">
+                                        {{ student.email }}
+                                    </a>
+                                    {% else %}
+                                    <span class="text-muted">Not provided</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">Phone:</td>
+                                <td>
+                                    {% if student.phone %}
+                                    <a href="tel:{{ student.phone }}" class="text-decoration-none">
+                                        {{ student.phone }}
+                                    </a>
+                                    {% else %}
+                                    <span class="text-muted">Not provided</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="col-md-6">
+                        <table class="table table-borderless">
+                            <tr>
+                                <td class="fw-bold">Date of Birth:</td>
+                                <td>
+                                    {% if student.date_of_birth %}
+                                    {{ student.date_of_birth.strftime('%B %d, %Y') }}
+                                    <small class="text-muted">
+                                        ({{ ((student.date_of_birth - today).days // 365) if today else 'N/A' }} years
+                                        old)
+                                    </small>
+                                    {% else %}
+                                    <span class="text-muted">Not provided</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">Grade:</td>
+                                <td>
+                                    <span class="badge bg-info fs-6">Grade {{ student.grade }}</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">Class:</td>
+                                <td>
+                                    {% if student.class_name %}
+                                    <span class="badge bg-secondary fs-6">Class {{ student.class_name }}</span>
+                                    {% else %}
+                                    <span class="text-muted">Not assigned</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">Enrollment Date:</td>
+                                <td>
+                                    {% if student.enrollment_date %}
+                                    {{ student.enrollment_date.strftime('%B %d, %Y') }}
+                                    {% else %}
+                                    <span class="text-muted">Not available</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">Status:</td>
+                                <td>
+                                    {% if student.is_active %}
+                                    <span class="badge bg-success">Active</span>
+                                    {% else %}
+                                    <span class="badge bg-secondary">Inactive</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% if student.address %}
+        <div class="card mb-4">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0 text-white">
+                    Address
+                </h5>
+            </div>
+            <div class="card-body">
+                <p class="mb-0">{{ student.address }}</p>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if student.emergency_contact or student.emergency_phone %}
+        <div class="card mb-4">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0 text-white">
+                    Emergency Contact
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    {% if student.emergency_contact %}
+                    <div class="col-md-6">
+                        <strong>Contact Name:</strong>
+                        <p class="mb-0">{{ student.emergency_contact }}</p>
+                    </div>
+                    {% endif %}
+                    {% if student.emergency_phone %}
+                    <div class="col-md-6">
+                        <strong>Contact Phone:</strong>
+                        <p class="mb-0">
+                            <a href="tel:{{ student.emergency_phone }}" class="text-decoration-none">
+                                {{ student.emergency_phone }}
+                            </a>
+                        </p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card border-dark">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0 text-white">
+                    <i class="fas fa-bolt"></i> Quick Actions
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="{{ url_for('student_report', student_id=student.id) }}" class="btn btn-dark btn-sm">
+                        <i class="fas fa-chart-bar me-1"></i> Student Report
+                    </a>
+                    <a href="{{ url_for('student_activities', student_id=student.id) }}"
+                        class="btn btn-outline-dark btn-sm">
+                        <i class="fas fa-trophy me-1"></i> Activities
+                    </a>
+                    <a href="{{ url_for('student_progress', student_id=student.id) }}"
+                        class="btn btn-outline-dark btn-sm">
+                        <i class="fas fa-chart-line me-1"></i> Progress
+                    </a>
+                    <a href="{{ url_for('edit_student', student_id=student.id) }}" class="btn btn-outline-dark btn-sm">
+                        <i class="fas fa-edit me-1"></i> Edit Student
+                    </a>
+                    <a href="{{ url_for('student_marks', student_id=student.id) }}" class="btn btn-outline-dark btn-sm">
+                        <i class="fas fa-graduation-cap me-1"></i> View Marks
+                    </a>
+                    {% if student.email %}
+                    <a href="mailto:{{ student.email }}" class="btn btn-outline-dark btn-sm">
+                        <i class="fas fa-envelope me-1"></i> Send Email
+                    </a>
+                    {% endif %}
+                    {% if student.phone %}
+                    <a href="tel:{{ student.phone }}" class="btn btn-outline-dark btn-sm">
+                        <i class="fas fa-phone me-1"></i> Call Student
+                    </a>
+                    {% endif %}
+                    {% if student.emergency_phone %}
+                    <a href="tel:{{ student.emergency_phone }}" class="btn btn-outline-dark btn-sm">
+                        <i class="fas fa-exclamation-triangle me-1"></i> Emergency Contact
+                    </a>
+                    {% endif %}
+                    <button type="button" class="btn btn-outline-danger btn-sm"
+                        onclick="deleteStudent({{ student.id }}, '{{ student.full_name|e }}')">
+                        <i class="fas fa-trash me-1"></i> Delete Student
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-3">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0 text-white">
+                    Student Summary
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-6">
+                        <div class="border-end">
+                            <h4 class="text-primary mb-0">{{ student.student_id }}</h4>
+                            <small class="text-muted">Student ID</small>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <h4 class="text-info mb-0">{{ student.grade }}</h4>
+                        <small class="text-muted">Grade Level</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Confirm Delete</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete student <strong id="studentName"></strong>?</p>
+                <p class="text-muted">This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <form id="deleteForm" method="POST" style="display: inline;">
+                    <button type="submit" class="btn btn-danger">Delete Student</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function deleteStudent(studentId, studentName) {
+        document.getElementById('studentName').textContent = studentName;
+        document.getElementById('deleteForm').action = '/students/' + studentId + '/delete';
+        new bootstrap.Modal(document.getElementById('deleteModal')).show();
+    }
+</script>
+{% endblock %}

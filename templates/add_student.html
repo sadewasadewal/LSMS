@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{% block title %}Add New Student{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>Add New Student</h2>
+                <a href="{{ url_for('students') }}" class="btn btn-outline-secondary">
+                    Back to Students
+                </a>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <form method="POST" id="studentForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="student_id" class="form-label">Student ID</label>
+                                <input type="text" class="form-control" id="student_id" name="student_id"
+                                    placeholder="e.g., STU-0001">
+                                <div class="form-text">Enter a unique student ID (e.g., STU-0001)</div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="full_name" class="form-label">Full Name</label>
+                                <input type="text" class="form-control" id="full_name" name="full_name">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="name_with_initials" class="form-label">Name with Initials</label>
+                                <input type="text" class="form-control" id="name_with_initials"
+                                    name="name_with_initials">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="email" class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="email" name="email">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="phone" class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" id="phone" name="phone">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="date_of_birth" class="form-label">Date of Birth</label>
+                                <input type="date" class="form-control" id="date_of_birth" name="date_of_birth">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="grade" class="form-label">Grade</label>
+                                <select class="form-select" id="grade" name="grade">
+                                    <option value="">Select Grade</option>
+                                    <option value="1">Grade 1</option>
+                                    <option value="2">Grade 2</option>
+                                    <option value="3">Grade 3</option>
+                                    <option value="4">Grade 4</option>
+                                    <option value="5">Grade 5</option>
+                                    <option value="6">Grade 6</option>
+                                    <option value="7">Grade 7</option>
+                                    <option value="8">Grade 8</option>
+                                    <option value="9">Grade 9</option>
+                                    <option value="10">Grade 10</option>
+                                    <option value="11">Grade 11</option>
+                                    <option value="12">Grade 12</option>
+                                    <option value="13">Grade 13</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="class_name" class="form-label">Class</label>
+                                <select class="form-select" id="class_name" name="class_name">
+                                    <option value="">None</option>
+                                    <option value="A">A</option>
+                                    <option value="B">B</option>
+                                    <option value="C">C</option>
+                                    <option value="D">D</option>
+                                    <option value="E">E</option>
+                                    <option value="Science">Science</option>
+                                    <option value="Mathematics">Mathematics</option>
+                                    <option value="Commerce">Commerce</option>
+                                    <option value="Art">Art</option>
+                                </select>
+                                <div class="form-text">Select class letter or leave as "None" if not applicable</div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="address" class="form-label">Address</label>
+                                <textarea class="form-control" id="address" name="address" rows="3"
+                                    placeholder="Enter full address"></textarea>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="emergency_contact" class="form-label">Guardian Name</label>
+                                <input type="text" class="form-control" id="emergency_contact" name="emergency_contact"
+                                    placeholder="Enter guardian's full name">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="emergency_phone" class="form-label">Guardian Phone Number</label>
+                                <input type="tel" class="form-control" id="emergency_phone" name="emergency_phone"
+                                    placeholder="Enter guardian's phone number">
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2">
+                            <a href="{{ url_for('students') }}" class="btn btn-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-primary">Add Student</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.getElementById('studentForm').addEventListener('submit', function (e) {
+        // Email validation (only if email is provided)
+        const email = document.getElementById('email');
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (email.value.trim() && !emailRegex.test(email.value)) {
+            email.classList.add('is-invalid');
+            e.preventDefault();
+            alert('Please enter a valid email address.');
+            return;
+        } else {
+            email.classList.remove('is-invalid');
+        }
+    });
+
+    // Remove validation styling on input
+    document.querySelectorAll('input, select').forEach(input => {
+        input.addEventListener('input', function () {
+            this.classList.remove('is-invalid');
+        });
+    });
+</script>
+{% endblock %}

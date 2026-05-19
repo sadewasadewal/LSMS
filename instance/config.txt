@@ -1,0 +1,5 @@
+# School Management System Configuration
+# This file contains sensitive information - keep it secure!
+
+ADMIN_PASSWORD=admin123
+ADMIN_USERNAME=admin

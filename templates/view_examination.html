@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}View Examination{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="text-dark"><i class="fas fa-eye"></i> Examination Details</h2>
+                    <p class="text-muted mb-0">Full examination information and results</p>
+                </div>
+                <div class="btn-group">
+                    <a href="{{ url_for('examinations') }}" class="btn btn-outline-secondary btn-lg shadow">
+                        <i class="fas fa-arrow-left me-2"></i> Back to Examinations
+                    </a>
+                    <a href="{{ url_for('edit_examination', exam_id=examination.id) }}"
+                        class="btn btn-warning btn-lg shadow">
+                        <i class="fas fa-edit me-2"></i> Edit
+                    </a>
+                    <a href="{{ url_for('add_exam_results', exam_id=examination.id) }}"
+                        class="btn btn-success btn-lg shadow">
+                        <i class="fas fa-plus me-2"></i> Add Results
+                    </a>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="card border-dark shadow mb-4">
+                        <div class="card-header bg-dark text-white">
+                            <h5 class="mb-0"><i class="fas fa-info-circle"></i> Examination Info</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row mb-2">
+                                <div class="col-sm-4 fw-bold">Name</div>
+                                <div class="col-sm-8">{{ examination.exam_name }}</div>
+                            </div>
+                            <div class="row mb-2">
+                                <div class="col-sm-4 fw-bold">Type</div>
+                                <div class="col-sm-8">{{ examination.exam_type }}</div>
+                            </div>
+                            <div class="row mb-2">
+                                <div class="col-sm-4 fw-bold">Subject</div>
+                                <div class="col-sm-8">{{ examination.subject.name }}</div>
+                            </div>
+                            <div class="row mb-2">
+                                <div class="col-sm-4 fw-bold">Grade/Class</div>
+                                <div class="col-sm-8">Grade {{ examination.grade }}{% if examination.class_name %} -
+                                    Class {{ examination.class_name }}{% endif %}</div>
+                            </div>
+                            <div class="row mb-2">
+                                <div class="col-sm-4 fw-bold">Date</div>
+                                <div class="col-sm-8">{{ examination.exam_date }}</div>
+                            </div>
+                            <div class="row mb-2">
+                                <div class="col-sm-4 fw-bold">Time</div>
+                                <div class="col-sm-8">{% if examination.start_time and examination.end_time %}{{
+                                    examination.start_time }} - {{ examination.end_time }}{% else %}-{% endif %}</div>
+                            </div>
+                            <div class="row mb-2">
+                                <div class="col-sm-4 fw-bold">Duration</div>
+                                <div class="col-sm-8">{{ examination.duration_minutes or '-' }} minutes</div>
+                            </div>
+                            <div class="row mb-2">
+                                <div class="col-sm-4 fw-bold">Total/Pass</div>
+                                <div class="col-sm-8">{{ examination.total_marks }} / {{ examination.pass_marks }}</div>
+                            </div>
+                            <div class="row mb-2">
+                                <div class="col-sm-4 fw-bold">Venue</div>
+                                <div class="col-sm-8">{{ examination.venue or '-' }}</div>
+                            </div>
+                            <div class="row mb-2">
+                                <div class="col-sm-4 fw-bold">Instructions</div>
+                                <div class="col-sm-8">{{ examination.instructions or '-' }}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="card border-dark shadow mb-4">
+                        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0"><i class="fas fa-clipboard-check"></i> Results</h5>
+                            <a href="{{ url_for('add_exam_results', exam_id=examination.id) }}"
+                                class="btn btn-success btn-sm">
+                                <i class="fas fa-plus"></i> Add Results
+                            </a>
+                        </div>
+                        <div class="card-body">
+                            {% if exam_results %}
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead class="table-dark">
+                                        <tr>
+                                            <th class="text-white">Student</th>
+                                            <th class="text-white">Marks</th>
+                                            <th class="text-white">Percentage</th>
+                                            <th class="text-white">Grade</th>
+                                            <th class="text-white">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for r in exam_results %}
+                                        <tr>
+                                            <td>{{ r.student.full_name or ('ID ' ~ r.student_id) }}</td>
+                                            <td>{{ r.marks_obtained }}</td>
+                                            <td>{{ '%.1f'|format(r.percentage) }}%</td>
+                                            <td>{{ r.grade or '-' }}</td>
+                                            <td>{{ r.status }}</td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                            {% else %}
+                            <p class="text-muted mb-0">No results recorded yet.</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

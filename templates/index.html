@@ -1,0 +1,683 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - School Management System{% endblock %}
+
+{% block content %}
+<style>
+    .card.shadow {
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+        transition: box-shadow 0.3s ease;
+    }
+
+    .card.shadow:hover {
+        box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.2) !important;
+    }
+
+    .btn.shadow {
+        box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.2) !important;
+    }
+
+    .btn.shadow:hover {
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.3) !important;
+    }
+
+    .stat-card {
+        background: #000000;
+        color: white;
+        border: none;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .stat-card:hover {
+        background: #1a1a1a;
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .stat-card-2 {
+        background: #2a2a2a;
+        color: white;
+        border: none;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .stat-card-2:hover {
+        background: #3a3a3a;
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .stat-card-3 {
+        background: #1a1a1a;
+        color: white;
+        border: none;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .stat-card-3:hover {
+        background: #2a2a2a;
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .stat-card-4 {
+        background: #333333;
+        color: white;
+        border: none;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .stat-card-4:hover {
+        background: #404040;
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .quick-action-card {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+        border: 1px solid #e0e0e0;
+    }
+
+    .quick-action-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        border-color: #000000;
+    }
+
+    .quick-action-card i {
+        transition: transform 0.3s ease;
+    }
+
+    .quick-action-card:hover i {
+        transform: scale(1.1);
+    }
+
+    .chart-container {
+        position: relative;
+        height: 300px;
+    }
+
+    .recent-activity-item {
+        border-left: 3px solid #007bff;
+        padding-left: 15px;
+        margin-bottom: 15px;
+    }
+
+    .activity-time {
+        font-size: 0.85rem;
+        color: #6c757d;
+    }
+</style>
+
+<!-- School Header Section -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="school-header-card">
+            <div class="school-header-content">
+                <div class="row align-items-center">
+                    <div class="col-md-3">
+                        <div class="school-logo-container">
+                            <img src="{{ url_for('static', filename='images/school_logo.png') }}"
+                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="logo-placeholder">
+                                <div class="logo-text">
+                                    <div class="sinhala-text">Student Record Management System</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-9">
+                        <h1 class="school-name">
+                            Student Record Management System
+                        </h1>
+                        <h3 class="school-location">Sri Lanka</h3>
+                        <p class="school-motto">"Excellence in Education, Character, and Service"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Dashboard Statistics -->
+<div class="row mb-4">
+    <div class="col-lg-3 col-md-6 mb-3">
+        <div class="card stat-card shadow">
+            <div class="card-body text-center">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3 class="mb-0" id="total-students">{{ stats.total_students }}</h3>
+                        <p class="mb-0">Total Students</p>
+                    </div>
+                    <div class="display-4">
+                        <i class="fas fa-users"></i>
+                    </div>
+                </div>
+                <div class="mt-2">
+                    <small class="text-light">
+                        <i class="fas fa-arrow-up"></i> +{{ stats.new_students_this_month }} this month
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-md-6 mb-3">
+        <div class="card stat-card-2 shadow">
+            <div class="card-body text-center">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3 class="mb-0">{{ stats.total_subjects }}</h3>
+                        <p class="mb-0">Active Subjects</p>
+                    </div>
+                    <div class="display-4">
+                        <i class="fas fa-book"></i>
+                    </div>
+                </div>
+                <div class="mt-2">
+                    <small class="text-light">
+                        <i class="fas fa-check-circle"></i> All active
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-md-6 mb-3">
+        <div class="card stat-card-3 shadow">
+            <div class="card-body text-center">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3 class="mb-0">{{ stats.total_marks }}</h3>
+                        <p class="mb-0">Marks Records</p>
+                    </div>
+                    <div class="display-4">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                </div>
+                <div class="mt-2">
+                    <small class="text-light">
+                        <i class="fas fa-chart-line"></i> {{ stats.avg_marks }}% avg
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-md-6 mb-3">
+        <div class="card stat-card-4 shadow">
+            <div class="card-body text-center">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3 class="mb-0">{{ stats.total_activities }}</h3>
+                        <p class="mb-0">Activities</p>
+                    </div>
+                    <div class="display-4">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                </div>
+                <div class="mt-2">
+                    <small class="text-light">
+                        <i class="fas fa-star"></i> Extra curricular
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card border shadow">
+            <div class="card-header bg-black text-white">
+                <h5 class="mb-0 text-white"><i class="fas fa-bolt"></i> Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                        <div class="card quick-action-card h-100 text-center"
+                            onclick="window.location.href='{{ url_for('add_student') }}'">
+                            <div class="card-body">
+                                <i class="fas fa-user-plus fa-2x text-primary mb-2"></i>
+                                <h6 class="card-title">Add Student</h6>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                        <div class="card quick-action-card h-100 text-center"
+                            onclick="window.location.href='{{ url_for('students') }}'">
+                            <div class="card-body">
+                                <i class="fas fa-users fa-2x text-info mb-2"></i>
+                                <h6 class="card-title">View Students</h6>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                        <div class="card quick-action-card h-100 text-center"
+                            onclick="window.location.href='{{ url_for('subjects') }}'">
+                            <div class="card-body">
+                                <i class="fas fa-book fa-2x text-success mb-2"></i>
+                                <h6 class="card-title">Subjects</h6>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                        <div class="card quick-action-card h-100 text-center"
+                            onclick="window.location.href='{{ url_for('classes') }}'">
+                            <div class="card-body">
+                                <i class="fas fa-chalkboard-teacher fa-2x text-warning mb-2"></i>
+                                <h6 class="card-title">Classes</h6>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                        <div class="card quick-action-card h-100 text-center"
+                            onclick="window.location.href='{{ url_for('student_marks', student_id=1) }}'">
+                            <div class="card-body">
+                                <i class="fas fa-chart-bar fa-2x text-danger mb-2"></i>
+                                <h6 class="card-title">Marks</h6>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                        <div class="card quick-action-card h-100 text-center" onclick="window.print()">
+                            <div class="card-body">
+                                <i class="fas fa-print fa-2x text-secondary mb-2"></i>
+                                <h6 class="card-title">Print</h6>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts and Analytics -->
+<div class="row mb-4">
+    <div class="col-lg-8 mb-4">
+        <div class="card border shadow">
+            <div class="card-header bg-black text-white">
+                <h5 class="mb-0 text-white"><i class="fas fa-chart-pie"></i> Student Distribution by Grade</h5>
+            </div>
+            <div class="card-body">
+                <div class="chart-container">
+                    <canvas id="gradeChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4 mb-4">
+        <div class="card border shadow">
+            <div class="card-header bg-black text-white">
+                <h5 class="mb-0 text-white"><i class="fas fa-chart-line"></i> Recent Activity</h5>
+            </div>
+            <div class="card-body">
+                {% for activity in recent_activities %}
+                <div class="recent-activity-item">
+                    <h6 class="mb-1">{{ activity.title }}</h6>
+                    <p class="mb-1 text-muted">{{ activity.description }}</p>
+                    <small class="activity-time">{{ activity.time }}</small>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Performance Overview -->
+<div class="row mb-4">
+    <div class="col-lg-6 mb-4">
+        <div class="card border shadow">
+            <div class="card-header bg-black text-white">
+                <h5 class="mb-0 text-white"><i class="fas fa-trophy"></i> Top Performing Students</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover table-sm">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="text-dark fw-bold">Rank</th>
+                                <th class="text-dark fw-bold">Student</th>
+                                <th class="text-dark fw-bold">Grade</th>
+                                <th class="text-dark fw-bold">Average</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for student in top_students %}
+                            <tr>
+                                <td class="text-dark fw-bold">
+                                    {% if loop.index == 1 %}
+                                    <span class="badge bg-black text-white fw-bold">1st</span>
+                                    <i class="fas fa-medal text-black ms-1"></i>
+                                    {% elif loop.index == 2 %}
+                                    <span class="badge bg-secondary text-white fw-bold">2nd</span>
+                                    <i class="fas fa-medal text-secondary ms-1"></i>
+                                    {% elif loop.index == 3 %}
+                                    <span class="badge text-white fw-bold" style="background-color: #666666 !important;">3rd</span>
+                                    <i class="fas fa-medal ms-1" style="color: #666666 !important;"></i>
+                                    {% else %}
+                                    <span class="badge bg-dark text-white fw-bold">{{ loop.index }}</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-dark fw-bold">{{ student.name }}</td>
+                                <td class="text-dark fw-bold">{{ student.grade }}</td>
+                                <td>
+                                    <span class="badge bg-dark text-white">{{ "%.1f"|format(student.average) }}%</span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6 mb-4">
+        <div class="card border shadow">
+            <div class="card-header bg-black text-white">
+                <h5 class="mb-0 text-white"><i class="fas fa-calendar-alt"></i> Upcoming Events</h5>
+            </div>
+            <div class="card-body">
+                {% for event in upcoming_events %}
+                    <div class="d-flex align-items-center mb-3" style="transition: transform 0.2s ease;">
+                        <div class="flex-shrink-0">
+                            <div class="bg-black text-white rounded-circle d-flex align-items-center justify-content-center"
+                                style="width: 40px; height: 40px; transition: all 0.3s ease;">
+                                <i class="fas fa-calendar"></i>
+                            </div>
+                        </div>
+                    <div class="flex-grow-1 ms-3">
+                        <h6 class="mb-1">{{ event.title }}</h6>
+                        <p class="mb-0 text-muted">{{ event.date }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- System Status -->
+<div class="row">
+    <div class="col-12">
+        <div class="card border shadow">
+            <div class="card-header bg-black text-white">
+                <h5 class="mb-0 text-white"><i class="fas fa-cogs"></i> System Status & Features</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6 class="text-dark mb-3"><i class="fas fa-check-circle"></i> Active Features</h6>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-check text-dark"></i> Complete student profile
+                                management</li>
+                            <li class="mb-2"><i class="fas fa-check text-dark"></i> Automatic student ID generation
+                            </li>
+                            <li class="mb-2"><i class="fas fa-check text-dark"></i> Emergency contact information
+                            </li>
+                            <li class="mb-2"><i class="fas fa-check text-dark"></i> Grade and enrollment tracking
+                            </li>
+                            <li class="mb-2"><i class="fas fa-check text-dark"></i> Class-based student organization
+                            </li>
+                            <li class="mb-2"><i class="fas fa-check text-dark"></i> Academic performance tracking
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="text-dark mb-3"><i class="fas fa-star"></i> Advanced Features</h6>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-check text-dark"></i> Subject and marks management</li>
+                            <li class="mb-2"><i class="fas fa-check text-dark"></i> Search and filter capabilities
+                            </li>
+                            <li class="mb-2"><i class="fas fa-check text-dark"></i> Academic year tracking</li>
+                            <li class="mb-2"><i class="fas fa-check text-dark"></i> Student reports and analytics
+                            </li>
+                            <li class="mb-2"><i class="fas fa-check text-dark"></i> Extra curricular activities</li>
+                            <li class="mb-2"><i class="fas fa-check text-dark"></i> Responsive web design</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Chart.js for Analytics -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Grade Distribution Chart
+    const ctx = document.getElementById('gradeChart').getContext('2d');
+    const gradeChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: {{ grade_labels| safe }},
+    datasets: [{
+        data: {{ grade_data| safe }},
+        backgroundColor: [
+        '#000000',
+        '#2a2a2a',
+        '#404040',
+        '#1a1a1a',
+        '#333333',
+        '#555555',
+        '#666666',
+        '#777777',
+        '#888888',
+        '#999999'
+    ],
+        borderWidth: 2,
+        borderColor: '#fff'
+            }]
+        },
+    options: {
+        responsive: true,
+            maintainAspectRatio: false,
+                plugins: {
+            legend: {
+                position: 'bottom',
+                    labels: {
+                    padding: 20,
+                        usePointStyle: true
+                }
+            }
+        }
+    }
+    });
+</script>
+
+<style>
+    /* School Header with Monochrome Background */
+    .school-header-card {
+        background: #000000;
+        border-radius: 15px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        border: 2px solid #333;
+        overflow: hidden;
+        position: relative;
+        transition: all 0.3s ease;
+    }
+
+    .school-header-card:hover {
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+        transform: translateY(-2px);
+    }
+
+    .school-header-content {
+        padding: 2.5rem;
+        color: white;
+        position: relative;
+        z-index: 1;
+    }
+
+    .school-name {
+        font-size: 2.8rem;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 0.5rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        line-height: 1.2;
+        transition: color 0.3s ease;
+    }
+
+    .school-location {
+        color: #d0d0d0;
+        font-size: 1.6rem;
+        margin-bottom: 1rem;
+        font-weight: 500;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    }
+
+    .school-motto {
+        color: #b0b0b0;
+        font-size: 1.2rem;
+        margin-bottom: 0;
+        font-style: italic;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Logo Styling */
+    .school-logo-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+    }
+
+    .school-logo {
+        max-height: 150px;
+        max-width: 150px;
+        border-radius: 50%;
+        object-fit: cover;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: 4px solid #ffffff;
+        background: white;
+        padding: 5px;
+    }
+
+    .school-logo:hover {
+        transform: scale(1.05);
+        box-shadow: 0 12px 32px rgba(255, 255, 255, 0.3);
+    }
+
+    /* Logo Placeholder */
+    .logo-placeholder {
+        width: 150px;
+        height: 150px;
+        background: #1a1a1a;
+        border: 4px solid #ffffff;
+        border-radius: 50%;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .logo-placeholder:hover {
+        transform: scale(1.05);
+        box-shadow: 0 12px 32px rgba(255, 255, 255, 0.3);
+    }
+
+    .logo-text {
+        text-align: center;
+        color: #ffffff;
+        z-index: 1;
+    }
+
+    .sinhala-text {
+        font-size: 12px;
+        font-weight: bold;
+        margin-bottom: 4px;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+        line-height: 1.2;
+    }
+
+    .english-text {
+        font-size: 10px;
+        font-weight: 600;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .school-header-content {
+            padding: 1.5rem;
+        }
+
+        .school-name {
+            font-size: 2rem;
+        }
+
+        .school-location {
+            font-size: 1.3rem;
+        }
+
+        .school-motto {
+            font-size: 1rem;
+        }
+
+        .school-logo {
+            max-height: 120px;
+            max-width: 120px;
+        }
+
+        .logo-placeholder {
+            width: 120px;
+            height: 120px;
+        }
+
+        .sinhala-text {
+            font-size: 10px;
+        }
+
+        .english-text {
+            font-size: 8px;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .school-header-content {
+            padding: 1rem;
+        }
+
+        .school-name {
+            font-size: 1.6rem;
+        }
+
+        .school-location {
+            font-size: 1.1rem;
+        }
+
+        .school-motto {
+            font-size: 0.9rem;
+        }
+
+        .school-logo {
+            max-height: 100px;
+            max-width: 100px;
+        }
+
+        .logo-placeholder {
+            width: 100px;
+            height: 100px;
+        }
+
+        .sinhala-text {
+            font-size: 8px;
+        }
+
+        .english-text {
+            font-size: 7px;
+        }
+    }
+</style>
+{% endblock %}

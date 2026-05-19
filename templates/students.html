@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+
+{% block title %}Students - School Management System{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Students</h2>
+    <a href="{{ url_for('add_student') }}" class="btn btn-primary">
+        Add New Student
+    </a>
+</div>
+
+<!-- Search and Filter Controls -->
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="input-group">
+            <input type="text" class="form-control" id="searchInput" placeholder="Search students...">
+        </div>
+    </div>
+    <div class="col-md-3">
+        <select class="form-select" id="gradeFilter">
+            <option value="">All Grades</option>
+            <option value="1">Grade 1</option>
+            <option value="2">Grade 2</option>
+            <option value="3">Grade 3</option>
+            <option value="4">Grade 4</option>
+            <option value="5">Grade 5</option>
+            <option value="6">Grade 6</option>
+            <option value="7">Grade 7</option>
+            <option value="8">Grade 8</option>
+            <option value="9">Grade 9</option>
+            <option value="10">Grade 10</option>
+            <option value="11">Grade 11</option>
+            <option value="12">Grade 12</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <select class="form-select" id="classFilter">
+            <option value="">All Classes</option>
+            <option value="A" {% if selected_class=='A' %}selected{% endif %}>Class A</option>
+            <option value="B" {% if selected_class=='B' %}selected{% endif %}>Class B</option>
+            <option value="C" {% if selected_class=='C' %}selected{% endif %}>Class C</option>
+            <option value="D" {% if selected_class=='D' %}selected{% endif %}>Class D</option>
+            <option value="E" {% if selected_class=='E' %}selected{% endif %}>Class E</option>
+        </select>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        {% if students %}
+        <div class="table-responsive">
+            <table class="table table-hover" id="studentsTable">
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Grade</th>
+                        <th>Class</th>
+                        <th>Phone</th>
+                        <th>Enrollment Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>
+                            <span class="badge bg-primary">{{ student.student_id }}</span>
+                        </td>
+                        <td>{{ student.full_name or 'N/A' }}</td>
+                        <td>{{ student.email or 'N/A' }}</td>
+                        <td>{{ student.grade }}</td>
+                        <td>
+                            {% if student.class_name %}
+                            <span class="badge bg-secondary">Class {{ student.class_name }}</span>
+                            {% else %}
+                            <span class="text-muted">N/A</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ student.phone or 'N/A' }}</td>
+                        <td>{{ student.enrollment_date.strftime('%Y-%m-%d') if student.enrollment_date else 'N/A' }}
+                        </td>
+                        <td>
+                            <div class="btn-group" role="group">
+                                <a href="{{ url_for('view_student', student_id=student.id) }}"
+                                    class="btn btn-sm btn-outline-primary" title="View Details">
+                                    View
+                                </a>
+                                <a href="{{ url_for('edit_student', student_id=student.id) }}"
+                                    class="btn btn-sm btn-outline-warning" title="Edit">
+                                    Edit
+                                </a>
+                                <a href="{{ url_for('student_report', student_id=student.id) }}"
+                                    class="btn btn-sm btn-outline-info" title="View Report">
+                                    <i class="fas fa-chart-bar"></i> Report
+                                </a>
+                                <button type="button" class="btn btn-sm btn-outline-danger"
+                                    onclick="deleteStudent({{ student.id }}, '{{ student.full_name|e }}')"
+                                    title="Delete">
+                                    Delete
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <h5 class="text-muted">No students found</h5>
+            <p class="text-muted">Add your first student to get started.</p>
+            <a href="{{ url_for('add_student') }}" class="btn btn-primary">
+                Add New Student
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Confirm Delete</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete student <strong id="studentName"></strong>?</p>
+                <p class="text-danger">This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <form id="deleteForm" method="POST" style="display: inline;">
+                    <button type="submit" class="btn btn-danger">Delete Student</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Search functionality
+    document.getElementById('searchInput').addEventListener('input', function () {
+        const searchTerm = this.value.toLowerCase();
+        const table = document.getElementById('studentsTable');
+        const rows = table.getElementsByTagName('tr');
+
+        for (let i = 1; i < rows.length; i++) {
+            const row = rows[i];
+            const text = row.textContent.toLowerCase();
+            row.style.display = text.includes(searchTerm) ? '' : 'none';
+        }
+    });
+
+    // Grade filter functionality
+    document.getElementById('gradeFilter').addEventListener('change', function () {
+        applyFilters();
+    });
+
+    // Class filter functionality
+    document.getElementById('classFilter').addEventListener('change', function () {
+        applyFilters();
+    });
+
+    // Combined filter function
+    function applyFilters() {
+        const selectedGrade = document.getElementById('gradeFilter').value;
+        const selectedClass = document.getElementById('classFilter').value;
+        const table = document.getElementById('studentsTable');
+        const rows = table.getElementsByTagName('tr');
+
+        for (let i = 1; i < rows.length; i++) {
+            const row = rows[i];
+            const gradeCell = row.cells[3]; // Grade column
+            const classCell = row.cells[4]; // Class column
+
+            const gradeText = gradeCell.textContent.trim();
+            const classText = classCell.textContent.toLowerCase();
+
+            let showRow = true;
+
+            // Check grade filter
+            if (selectedGrade && gradeText !== selectedGrade) {
+                showRow = false;
+            }
+
+            // Check class filter
+            if (selectedClass && !classText.includes(`class ${selectedClass.toLowerCase()}`)) {
+                showRow = false;
+            }
+
+            row.style.display = showRow ? '' : 'none';
+        }
+    }
+
+    // Delete student functionality
+    function deleteStudent(studentId, studentName) {
+        document.getElementById('studentName').textContent = studentName;
+        document.getElementById('deleteForm').action = '/students/' + studentId + '/delete';
+        new bootstrap.Modal(document.getElementById('deleteModal')).show();
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Activity - {{ student.full_name or 'Student' }}{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="mb-1">Edit Extra Curricular Activity</h2>
+                    <p class="text-muted mb-0">{{ student.full_name or 'Student' }} ({{ student.student_id
+                        }})</p>
+                </div>
+                <div>
+                    <a href="{{ url_for('student_activities', student_id=student.id) }}"
+                        class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-left"></i> Back to Activities
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body">
+                    <form method="POST">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="activity_name" class="form-label">Activity Name *</label>
+                                <input type="text" class="form-control" id="activity_name" name="activity_name"
+                                    value="{{ activity.activity_name }}" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="activity_type" class="form-label">Activity Type *</label>
+                                <select class="form-select" id="activity_type" name="activity_type" required>
+                                    <option value="">Select Type</option>
+                                    <option value="Sports" {% if activity.activity_type=='Sports' %}selected{% endif %}>
+                                        Sports</option>
+                                    <option value="Arts" {% if activity.activity_type=='Arts' %}selected{% endif %}>Arts
+                                    </option>
+                                    <option value="Academic" {% if activity.activity_type=='Academic' %}selected{% endif
+                                        %}>Academic</option>
+                                    <option value="Leadership" {% if activity.activity_type=='Leadership' %}selected{%
+                                        endif %}>Leadership</option>
+                                    <option value="Community Service" {% if activity.activity_type=='Community Service'
+                                        %}selected{% endif %}>Community Service</option>
+                                    <option value="Cultural" {% if activity.activity_type=='Cultural' %}selected{% endif
+                                        %}>Cultural</option>
+                                    <option value="Technology" {% if activity.activity_type=='Technology' %}selected{%
+                                        endif %}>Technology</option>
+                                    <option value="Other" {% if activity.activity_type=='Other' %}selected{% endif %}>
+                                        Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="description" class="form-label">Description</label>
+                            <textarea class="form-control" id="description" name="description" rows="3"
+                                placeholder="Brief description of the activity">{{ activity.description or '' }}</textarea>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="start_date" class="form-label">Start Date *</label>
+                                <input type="date" class="form-control" id="start_date" name="start_date"
+                                    value="{{ activity.start_date.strftime('%Y-%m-%d') if activity.start_date else '' }}"
+                                    required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="end_date" class="form-label">End Date</label>
+                                <input type="date" class="form-control" id="end_date" name="end_date"
+                                    value="{{ activity.end_date.strftime('%Y-%m-%d') if activity.end_date else '' }}">
+                                <div class="form-text">Leave empty if activity is ongoing</div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="position" class="form-label">Position/Role</label>
+                                <input type="text" class="form-control" id="position" name="position"
+                                    value="{{ activity.position or '' }}"
+                                    placeholder="e.g., Captain, Member, Leader, etc.">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-check mt-4">
+                                    <input class="form-check-input" type="checkbox" id="is_active" name="is_active" {%
+                                        if activity.is_active %}checked{% endif %}>
+                                    <label class="form-check-label" for="is_active">
+                                        Active Activity
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="achievements" class="form-label">Achievements</label>
+                            <textarea class="form-control" id="achievements" name="achievements" rows="3"
+                                placeholder="List any achievements, awards, or notable accomplishments">{{ activity.achievements or '' }}</textarea>
+                        </div>
+
+                        <div class="d-flex justify-content-end">
+                            <a href="{{ url_for('student_activities', student_id=student.id) }}"
+                                class="btn btn-outline-secondary me-2">
+                                Cancel
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Update Activity
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

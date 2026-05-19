@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Examination{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="text-dark"><i class="fas fa-edit"></i> Edit Examination</h2>
+                    <p class="text-muted mb-0">Update examination details</p>
+                </div>
+                <a href="{{ url_for('examinations') }}" class="btn btn-outline-secondary btn-lg shadow">
+                    <i class="fas fa-arrow-left me-2"></i> Back to Examinations
+                </a>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="card border-dark shadow">
+                        <div class="card-header bg-dark text-white">
+                            <h5 class="mb-0"><i class="fas fa-info-circle"></i> Examination Details</h5>
+                        </div>
+                        <div class="card-body">
+                            <form method="POST">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">Examination Name *</label>
+                                            <input type="text" class="form-control" name="exam_name"
+                                                value="{{ examination.exam_name }}" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Examination Type *</label>
+                                            <select class="form-select" name="exam_type" required>
+                                                {% for t in
+                                                ['Quiz','Test','Mid-term','Final','Assignment','Project','Practical','Other']
+                                                %}
+                                                <option value="{{ t }}" {% if examination.exam_type==t %}selected{%
+                                                    endif %}>{{ t }}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Subject *</label>
+                                            <select class="form-select" name="subject_id" required>
+                                                {% for s in subjects %}
+                                                <option value="{{ s.id }}" {% if s.id==examination.subject_id
+                                                    %}selected{% endif %}>{{ s.name }} ({{ s.code }})</option>
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Grade *</label>
+                                            <select class="form-select" name="grade" required>
+                                                {% for i in range(1, 13) %}
+                                                <option value="{{ i }}" {% if examination.grade|string==i|string
+                                                    %}selected{% endif %}>Grade {{ i }}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Class (Optional)</label>
+                                            <input type="text" class="form-control" name="class_name"
+                                                value="{{ examination.class_name or '' }}">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">Academic Year *</label>
+                                            <select class="form-select" name="year" required>
+                                                {% for y in range(2020, 2030) %}
+                                                <option value="{{ y }}" {% if examination.year==y %}selected{% endif %}>
+                                                    {{ y }}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Term (Optional)</label>
+                                            <select class="form-select" name="term">
+                                                <option value="" {% if not examination.term %}selected{% endif %}>
+                                                </option>
+                                                {% for t in ['Term 1','Term 2','Term 3'] %}
+                                                <option value="{{ t }}" {% if examination.term==t %}selected{% endif %}>
+                                                    {{ t }}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Examination Date *</label>
+                                            <input type="date" class="form-control" name="exam_date"
+                                                value="{{ examination.exam_date }}" required>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <div class="mb-3">
+                                                    <label class="form-label">Start Time</label>
+                                                    <input type="time" class="form-control" name="start_time"
+                                                        value="{{ examination.start_time.strftime('%H:%M') if examination.start_time else '' }}">
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="mb-3">
+                                                    <label class="form-label">End Time</label>
+                                                    <input type="time" class="form-control" name="end_time"
+                                                        value="{{ examination.end_time.strftime('%H:%M') if examination.end_time else '' }}">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Duration (Minutes)</label>
+                                            <input type="number" class="form-control" name="duration_minutes" min="1"
+                                                value="{{ examination.duration_minutes or '' }}">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Total Marks *</label>
+                                            <input type="number" class="form-control" name="total_marks" required
+                                                step="0.01" value="{{ examination.total_marks }}">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Pass Marks *</label>
+                                            <input type="number" class="form-control" name="pass_marks" required
+                                                step="0.01" value="{{ examination.pass_marks }}">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-2 mt-3">
+                                    <button type="submit" class="btn btn-primary"><i class="fas fa-save me-2"></i> Save
+                                        Changes</button>
+                                    <a href="{{ url_for('examinations') }}" class="btn btn-outline-secondary">Cancel</a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Teacher{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="text-dark"><i class="fas fa-user-edit"></i> Edit Teacher</h2>
+                    <p class="text-muted mb-0">Update teacher information</p>
+                </div>
+                <a href="{{ url_for('teachers') }}" class="btn btn-outline-secondary btn-lg shadow">
+                    <i class="fas fa-arrow-left me-2"></i> Back to Teachers
+                </a>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="card border-dark shadow">
+                        <div class="card-header bg-dark text-white">
+                            <h5 class="mb-0"><i class="fas fa-info-circle"></i> Basic Information</h5>
+                        </div>
+                        <div class="card-body">
+                            <form method="POST">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">First Name</label>
+                                        <input type="text" name="first_name" class="form-control"
+                                            value="{{ teacher.first_name }}" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Last Name</label>
+                                        <input type="text" name="last_name" class="form-control"
+                                            value="{{ teacher.last_name }}" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Email</label>
+                                        <input type="email" name="email" class="form-control"
+                                            value="{{ teacher.email or '' }}">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Phone</label>
+                                        <input type="text" name="phone" class="form-control"
+                                            value="{{ teacher.phone or '' }}">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Date of Birth</label>
+                                        <input type="date" name="date_of_birth" class="form-control"
+                                            value="{{ teacher.date_of_birth }}" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Qualification</label>
+                                        <input type="text" name="qualification" class="form-control"
+                                            value="{{ teacher.qualification or '' }}">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Specialization</label>
+                                        <input type="text" name="specialization" class="form-control"
+                                            value="{{ teacher.specialization or '' }}">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Experience (years)</label>
+                                        <input type="number" min="0" name="experience_years" class="form-control"
+                                            value="{{ teacher.experience_years or '' }}">
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Address</label>
+                                        <textarea name="address" class="form-control"
+                                            rows="2">{{ teacher.address or '' }}</textarea>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Emergency Contact</label>
+                                        <input type="text" name="emergency_contact" class="form-control"
+                                            value="{{ teacher.emergency_contact or '' }}">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Emergency Phone</label>
+                                        <input type="text" name="emergency_phone" class="form-control"
+                                            value="{{ teacher.emergency_phone or '' }}">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Salary</label>
+                                        <input type="number" step="0.01" name="salary" class="form-control"
+                                            value="{{ teacher.salary or '' }}">
+                                    </div>
+                                </div>
+                                <div class="mt-4 d-flex gap-2">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-save me-2"></i> Save Changes
+                                    </button>
+                                    <a href="{{ url_for('view_teacher', teacher_id=teacher.id) }}"
+                                        class="btn btn-outline-secondary">Cancel</a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

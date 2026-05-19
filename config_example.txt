@@ -1,0 +1,17 @@
+# School Management System Configuration
+# Create a .env file in the project root with these variables:
+
+SECRET_KEY=your-secret-key-here
+DATABASE_URL=sqlite:///school_management.db
+MARKS_EDIT_PASSCODE=admin555
+
+# Instructions:
+# 1. Create a .env file in the project root
+# 2. Copy the above variables to the .env file
+# 3. Change the SECRET_KEY to a random string
+# 4. Change the MARKS_EDIT_PASSCODE to a secure passcode
+# 5. Keep the .env file secure and don't commit it to version control
+
+# Default passcode is: admin555
+# You can change this by setting the MARKS_EDIT_PASSCODE environment variable
+

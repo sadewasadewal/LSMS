@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Extra Curricular Activities - {{ student.full_name or 'Student' }}{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="mb-1 text-dark"><i class="fas fa-trophy"></i> Extra Curricular Activities</h2>
+                    <p class="text-muted mb-0">{{ student.full_name or 'Student' }} ({{ student.student_id
+                        }})</p>
+                </div>
+                <div class="btn-group">
+                    <a href="{{ url_for('student_report', student_id=student.id) }}"
+                        class="btn btn-outline-dark btn-sm">
+                        <i class="fas fa-chart-bar me-1"></i> View Report
+                    </a>
+                    <a href="{{ url_for('add_student_activity', student_id=student.id) }}" class="btn btn-dark btn-sm">
+                        <i class="fas fa-plus me-1"></i> Add Activity
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-dark">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0"><i class="fas fa-list"></i> Activities List</h5>
+                </div>
+                <div class="card-body">
+                    {% if activities %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th class="text-white">Activity Name</th>
+                                    <th class="text-white">Type</th>
+                                    <th class="text-white">Position</th>
+                                    <th class="text-white">Duration</th>
+                                    <th class="text-white">Status</th>
+                                    <th class="text-white">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for activity in activities %}
+                                <tr>
+                                    <td>
+                                        <strong>{{ activity.activity_name }}</strong>
+                                        {% if activity.description %}
+                                        <br><small class="text-muted">{{ activity.description[:50] }}{% if
+                                            activity.description|length > 50 %}...{% endif %}</small>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-info">{{ activity.activity_type }}</span>
+                                    </td>
+                                    <td>{{ activity.position or 'Member' }}</td>
+                                    <td>
+                                        {{ activity.start_date.strftime('%b %Y') }}
+                                        {% if activity.end_date %}
+                                        - {{ activity.end_date.strftime('%b %Y') }}
+                                        {% else %}
+                                        - Present
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <span
+                                            class="badge {% if activity.is_active %}bg-success{% else %}bg-secondary{% endif %}">
+                                            {% if activity.is_active %}Active{% else %}Inactive{% endif %}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm" role="group">
+                                            <a href="{{ url_for('edit_student_activity', student_id=student.id, activity_id=activity.id) }}"
+                                                class="btn btn-outline-dark btn-sm" title="Edit Activity">
+                                                <i class="fas fa-edit me-1"></i>Edit
+                                            </a>
+                                            <form method="POST"
+                                                action="{{ url_for('delete_student_activity', student_id=student.id, activity_id=activity.id) }}"
+                                                style="display: inline;"
+                                                onsubmit="return confirm('Are you sure you want to delete this activity?')">
+                                                <button type="submit" class="btn btn-danger btn-sm"
+                                                    title="Delete Activity">
+                                                    <i class="fas fa-trash me-1"></i>Delete
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-trophy fa-3x text-muted mb-3"></i>
+                        <h5 class="text-muted">No Activities Recorded</h5>
+                        <p class="text-muted">Start by adding the student's extra curricular activities.</p>
+                        <a href="{{ url_for('add_student_activity', student_id=student.id) }}" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Add First Activity
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

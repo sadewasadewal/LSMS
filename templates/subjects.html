@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Subjects - School Management System{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Subjects</h2>
+    <a href="{{ url_for('add_subject') }}" class="btn btn-primary">
+        Add New Subject
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        {% if subjects %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Subject Name</th>
+                        <th>Description</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for subject in subjects %}
+                    <tr>
+                        <td>
+                            <span class="badge bg-primary">{{ subject.code }}</span>
+                        </td>
+                        <td>
+                            <strong>{{ subject.name }}</strong>
+                        </td>
+                        <td>{{ subject.description or 'No description' }}</td>
+                        <td>
+                            <div class="btn-group" role="group">
+                                <a href="{{ url_for('edit_subject', subject_id=subject.id) }}"
+                                    class="btn btn-sm btn-outline-warning" title="Edit">
+                                    Edit
+                                </a>
+                                <button type="button" class="btn btn-sm btn-outline-danger"
+                                    onclick="deleteSubject({{ subject.id }}, '{{ subject.name }}')" title="Delete">
+                                    Delete
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <h4 class="text-muted">No subjects found</h4>
+            <p class="text-muted">Get started by adding your first subject.</p>
+            <a href="{{ url_for('add_subject') }}" class="btn btn-primary">
+                Add First Subject
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Confirm Delete</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete subject <strong id="subjectName"></strong>?</p>
+                <p class="text-muted">This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <form id="deleteForm" method="POST" style="display: inline;">
+                    <button type="submit" class="btn btn-danger">Delete Subject</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function deleteSubject(subjectId, subjectName) {
+        document.getElementById('subjectName').textContent = subjectName;
+        document.getElementById('deleteForm').action = '/subjects/' + subjectId + '/delete';
+        new bootstrap.Modal(document.getElementById('deleteModal')).show();
+    }
+</script>
+{% endblock %}
